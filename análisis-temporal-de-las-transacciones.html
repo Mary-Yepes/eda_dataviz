@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>6 Análisis temporal de las transacciones | Análisis Exploratorio de Datos - Detección de fraude</title>
+  <meta name="description" content="Es un ejercicio asignado por el profesor para realizarlo en R, contiene el ejercicio 1, 2 y 3K." />
+  <meta name="generator" content="bookdown 0.46 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="6 Análisis temporal de las transacciones | Análisis Exploratorio de Datos - Detección de fraude" />
+  <meta property="og:type" content="book" />
+  
+  <meta property="og:description" content="Es un ejercicio asignado por el profesor para realizarlo en R, contiene el ejercicio 1, 2 y 3K." />
+  <meta name="github-repo" content="rstudio/bookdown-demo" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="6 Análisis temporal de las transacciones | Análisis Exploratorio de Datos - Detección de fraude" />
+  
+  <meta name="twitter:description" content="Es un ejercicio asignado por el profesor para realizarlo en R, contiene el ejercicio 1, 2 y 3K." />
+  
+
+<meta name="author" content="Alejandra Meneses &amp; Mariangel Yepes" />
+
+
+<meta name="date" content="2026-02-27" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="análisis-exploratorio-de-datos-eda.html"/>
+<link rel="next" href="conclusión.html"/>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+<script src="libs/kePrint-0.0.1/kePrint.js"></script>
+<link href="libs/lightable-0.0.1/lightable.css" rel="stylesheet" />
+
+
+<style type="text/css">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li><a href="./">EDA</a></li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="1" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i><b>1</b> <strong>Contexto</strong></a></li>
+<li class="chapter" data-level="2" data-path="objetivos.html"><a href="objetivos.html"><i class="fa fa-check"></i><b>2</b> <strong>Objetivos</strong></a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="objetivos.html"><a href="objetivos.html#objetivo-general"><i class="fa fa-check"></i><b>2.1</b> <strong>Objetivo general</strong></a></li>
+<li class="chapter" data-level="2.2" data-path="objetivos.html"><a href="objetivos.html#objetivos-espec%C3%ADficos"><i class="fa fa-check"></i><b>2.2</b> <strong>Objetivos específicos</strong></a></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="descripción-del-conjunto-de-datos.html"><a href="descripción-del-conjunto-de-datos.html"><i class="fa fa-check"></i><b>3</b> <strong>Descripción del conjunto de datos</strong></a></li>
+<li class="chapter" data-level="4" data-path="limpieza-y-preparación-de-datos.html"><a href="limpieza-y-preparación-de-datos.html"><i class="fa fa-check"></i><b>4</b> <strong>Limpieza y preparación de datos</strong></a>
+<ul>
+<li class="chapter" data-level="4.1" data-path="limpieza-y-preparación-de-datos.html"><a href="limpieza-y-preparación-de-datos.html#comprobaci%C3%B3n-de-duplicados"><i class="fa fa-check"></i><b>4.1</b> <strong>Comprobación de duplicados</strong></a></li>
+<li class="chapter" data-level="4.2" data-path="limpieza-y-preparación-de-datos.html"><a href="limpieza-y-preparación-de-datos.html#conteo-de-datos-faltantes-y-porcentaje"><i class="fa fa-check"></i><b>4.2</b> <strong>Conteo de datos faltantes y porcentaje</strong></a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="análisis-exploratorio-de-datos-eda.html"><a href="análisis-exploratorio-de-datos-eda.html"><i class="fa fa-check"></i><b>5</b> <strong>Análisis Exploratorio de Datos (EDA)</strong></a>
+<ul>
+<li class="chapter" data-level="5.1" data-path="análisis-exploratorio-de-datos-eda.html"><a href="análisis-exploratorio-de-datos-eda.html#an%C3%A1lisis-univariado"><i class="fa fa-check"></i><b>5.1</b> <strong>Análisis univariado</strong></a>
+<ul>
+<li class="chapter" data-level="5.1.1" data-path="análisis-exploratorio-de-datos-eda.html"><a href="análisis-exploratorio-de-datos-eda.html#variable-class"><i class="fa fa-check"></i><b>5.1.1</b> <strong>Variable Class</strong></a></li>
+<li class="chapter" data-level="5.1.2" data-path="análisis-exploratorio-de-datos-eda.html"><a href="análisis-exploratorio-de-datos-eda.html#variable-time"><i class="fa fa-check"></i><b>5.1.2</b> <strong>Variable Time</strong></a></li>
+<li class="chapter" data-level="5.1.3" data-path="análisis-exploratorio-de-datos-eda.html"><a href="análisis-exploratorio-de-datos-eda.html#variable-amount"><i class="fa fa-check"></i><b>5.1.3</b> <strong>Variable Amount</strong></a></li>
+<li class="chapter" data-level="5.1.4" data-path="análisis-exploratorio-de-datos-eda.html"><a href="análisis-exploratorio-de-datos-eda.html#variables-v1v28"><i class="fa fa-check"></i><b>5.1.4</b> <strong>Variables V1,…,V28</strong></a></li>
+</ul></li>
+<li class="chapter" data-level="5.2" data-path="análisis-exploratorio-de-datos-eda.html"><a href="análisis-exploratorio-de-datos-eda.html#an%C3%A1lisis-bivariado"><i class="fa fa-check"></i><b>5.2</b> <strong>Análisis bivariado</strong></a>
+<ul>
+<li class="chapter" data-level="5.2.1" data-path="análisis-exploratorio-de-datos-eda.html"><a href="análisis-exploratorio-de-datos-eda.html#time-vs-class"><i class="fa fa-check"></i><b>5.2.1</b> <strong>Time vs Class</strong></a></li>
+<li class="chapter" data-level="5.2.2" data-path="análisis-exploratorio-de-datos-eda.html"><a href="análisis-exploratorio-de-datos-eda.html#variables-v1..v28-vs-class"><i class="fa fa-check"></i><b>5.2.2</b> <strong>Variables V1,..,V28 vs Class</strong></a></li>
+<li class="chapter" data-level="5.2.3" data-path="análisis-exploratorio-de-datos-eda.html"><a href="análisis-exploratorio-de-datos-eda.html#amount-vs-class"><i class="fa fa-check"></i><b>5.2.3</b> <strong>Amount vs Class</strong></a></li>
+</ul></li>
+<li class="chapter" data-level="5.3" data-path="análisis-exploratorio-de-datos-eda.html"><a href="análisis-exploratorio-de-datos-eda.html#an%C3%A1lisis-multivariado"><i class="fa fa-check"></i><b>5.3</b> <strong>Análisis multivariado</strong></a>
+<ul>
+<li class="chapter" data-level="5.3.1" data-path="análisis-exploratorio-de-datos-eda.html"><a href="análisis-exploratorio-de-datos-eda.html#correlaci%C3%B3n"><i class="fa fa-check"></i><b>5.3.1</b> <strong>Correlación</strong></a></li>
+<li class="chapter" data-level="5.3.2" data-path="análisis-exploratorio-de-datos-eda.html"><a href="análisis-exploratorio-de-datos-eda.html#variance-inflation-factor-vif"><i class="fa fa-check"></i><b>5.3.2</b> <strong>Variance Inflation Factor (VIF)</strong></a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="6" data-path="análisis-temporal-de-las-transacciones.html"><a href="análisis-temporal-de-las-transacciones.html"><i class="fa fa-check"></i><b>6</b> <strong>Análisis temporal de las transacciones</strong></a></li>
+<li class="chapter" data-level="7" data-path="conclusión.html"><a href="conclusión.html"><i class="fa fa-check"></i><b>7</b> <strong>Conclusión</strong></a></li>
+<li class="divider"></li>
+<li><a href="https://github.com/rstudio/bookdown" target="blank">Published with bookdown</a></li>
+
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">Análisis Exploratorio de Datos - Detección de fraude</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="análisis-temporal-de-las-transacciones" class="section level1 hasAnchor" number="6">
+<h1><span class="header-section-number">6</span> <strong>Análisis temporal de las transacciones</strong><a href="análisis-temporal-de-las-transacciones.html#an%C3%A1lisis-temporal-de-las-transacciones" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<p>El análisis exploratorio previo permite plantear una pregunta adicional: ¿tienden a concentrarse montos más elevados en ciertos intervalos de tiempo o el comportamiento del monto es independiente del tiempo? Para este análisis se usa la mediana de <strong>Amount</strong> debido al gran sesgo de esta variable.</p>
+<div class="sourceCode" id="cb50"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb50-1"><a href="análisis-temporal-de-las-transacciones.html#cb50-1" tabindex="-1"></a><span class="co"># copiamos dataframe original</span></span>
+<span id="cb50-2"><a href="análisis-temporal-de-las-transacciones.html#cb50-2" tabindex="-1"></a>df2 <span class="ot">&lt;-</span> df</span>
+<span id="cb50-3"><a href="análisis-temporal-de-las-transacciones.html#cb50-3" tabindex="-1"></a></span>
+<span id="cb50-4"><a href="análisis-temporal-de-las-transacciones.html#cb50-4" tabindex="-1"></a><span class="co"># creamos la variable hour</span></span>
+<span id="cb50-5"><a href="análisis-temporal-de-las-transacciones.html#cb50-5" tabindex="-1"></a>df2<span class="sc">$</span>Hour <span class="ot">&lt;-</span> (df2<span class="sc">$</span>Time <span class="sc">%/%</span> <span class="dv">3600</span>) <span class="sc">%%</span> <span class="dv">24</span></span>
+<span id="cb50-6"><a href="análisis-temporal-de-las-transacciones.html#cb50-6" tabindex="-1"></a></span>
+<span id="cb50-7"><a href="análisis-temporal-de-las-transacciones.html#cb50-7" tabindex="-1"></a><span class="co"># calculamos la mediana por hora y clase</span></span>
+<span id="cb50-8"><a href="análisis-temporal-de-las-transacciones.html#cb50-8" tabindex="-1"></a>tiempo <span class="ot">&lt;-</span> df2 <span class="sc">%&gt;%</span></span>
+<span id="cb50-9"><a href="análisis-temporal-de-las-transacciones.html#cb50-9" tabindex="-1"></a>  <span class="fu">group_by</span>(Hour, Class) <span class="sc">%&gt;%</span></span>
+<span id="cb50-10"><a href="análisis-temporal-de-las-transacciones.html#cb50-10" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">Mediana_Amount =</span> <span class="fu">median</span>(Amount, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb50-11"><a href="análisis-temporal-de-las-transacciones.html#cb50-11" tabindex="-1"></a>            <span class="at">.groups =</span> <span class="st">&quot;drop&quot;</span>)</span>
+<span id="cb50-12"><a href="análisis-temporal-de-las-transacciones.html#cb50-12" tabindex="-1"></a></span>
+<span id="cb50-13"><a href="análisis-temporal-de-las-transacciones.html#cb50-13" tabindex="-1"></a><span class="co"># graficamos</span></span>
+<span id="cb50-14"><a href="análisis-temporal-de-las-transacciones.html#cb50-14" tabindex="-1"></a><span class="fu">ggplot</span>(tiempo, <span class="fu">aes</span>(<span class="at">x =</span> Hour,</span>
+<span id="cb50-15"><a href="análisis-temporal-de-las-transacciones.html#cb50-15" tabindex="-1"></a>                   <span class="at">y =</span> Mediana_Amount,</span>
+<span id="cb50-16"><a href="análisis-temporal-de-las-transacciones.html#cb50-16" tabindex="-1"></a>                   <span class="at">color =</span> <span class="fu">factor</span>(Class),</span>
+<span id="cb50-17"><a href="análisis-temporal-de-las-transacciones.html#cb50-17" tabindex="-1"></a>                   <span class="at">group =</span> Class)) <span class="sc">+</span></span>
+<span id="cb50-18"><a href="análisis-temporal-de-las-transacciones.html#cb50-18" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">size =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb50-19"><a href="análisis-temporal-de-las-transacciones.html#cb50-19" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb50-20"><a href="análisis-temporal-de-las-transacciones.html#cb50-20" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">&quot;0&quot;</span> <span class="ot">=</span> <span class="st">&quot;steelblue&quot;</span>,</span>
+<span id="cb50-21"><a href="análisis-temporal-de-las-transacciones.html#cb50-21" tabindex="-1"></a>                                <span class="st">&quot;1&quot;</span> <span class="ot">=</span> <span class="st">&quot;firebrick&quot;</span>),</span>
+<span id="cb50-22"><a href="análisis-temporal-de-las-transacciones.html#cb50-22" tabindex="-1"></a>                     <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">&quot;No fraude&quot;</span>, <span class="st">&quot;Fraude&quot;</span>)) <span class="sc">+</span></span>
+<span id="cb50-23"><a href="análisis-temporal-de-las-transacciones.html#cb50-23" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Mediana del Amount por Hora y Clase&quot;</span>,</span>
+<span id="cb50-24"><a href="análisis-temporal-de-las-transacciones.html#cb50-24" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">&quot;Hora del día&quot;</span>,</span>
+<span id="cb50-25"><a href="análisis-temporal-de-las-transacciones.html#cb50-25" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">&quot;Mediana del Amount&quot;</span>,</span>
+<span id="cb50-26"><a href="análisis-temporal-de-las-transacciones.html#cb50-26" tabindex="-1"></a>       <span class="at">color =</span> <span class="st">&quot;Class&quot;</span>) <span class="sc">+</span></span>
+<span id="cb50-27"><a href="análisis-temporal-de-las-transacciones.html#cb50-27" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div>
+<p><img src="eda_bookdown_files/figure-html/unnamed-chunk-53-1.png" alt="" width="672" /></p>
+<p>A simple vista puede parecer que principalmente a las 12:00 am, las medianas de los montos de las transacciones fraudulentas son muy elevadas. De la misma manera ocurre a las 6:00 am y 2:00pm, sin embargo, no de forma tan extrema. No obstante, las transacciones fraudulentas muestran una alta variabilidad, con picos pronunciados en ciertas horas, lo que implica que estos no siguen un patrón uniforme y pueden concentrarse en intervalos específicos con valores elevados como mencionamos anteriormente. En contraste, el monto en las transacciones no fraudulentas presenta un comportamiento relativamente estable a lo largo del tiempo.</p>
+<p>Aun así, debido al fuerte desbalance presente en la variable objetivo, las fluctuaciones que se observan en la clase fraude podrían estar influenciadas precisamente por el bajo número de observaciones en las horas analizadas. Luego, no es adecuado basar las conclusiones únicamente en la inspección gráfica, por lo que en el futuro se realizaría una prueba estadística formal para evaluar si las diferencias observadas en el tiempo son a causa de un patrón significativo o si pueden atribuirse a variabilidad aleatoria derivada del tamaño muestral reducido en la clase minoritaria.</p>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="análisis-exploratorio-de-datos-eda.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="conclusión.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": "https://github.com/USERNAME/REPO/edit/BRANCH/index.Rmd",
+    "text": "Edit"
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": ["eda_bookdown.pdf", "eda_bookdown.epub"],
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection"
+  }
+});
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+</body>
+
+</html>

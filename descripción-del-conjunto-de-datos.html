@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>3 Descripción del conjunto de datos | Análisis Exploratorio de Datos - Detección de fraude</title>
+  <meta name="description" content="Es un ejercicio asignado por el profesor para realizarlo en R, contiene el ejercicio 1, 2 y 3K." />
+  <meta name="generator" content="bookdown 0.46 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="3 Descripción del conjunto de datos | Análisis Exploratorio de Datos - Detección de fraude" />
+  <meta property="og:type" content="book" />
+  
+  <meta property="og:description" content="Es un ejercicio asignado por el profesor para realizarlo en R, contiene el ejercicio 1, 2 y 3K." />
+  <meta name="github-repo" content="rstudio/bookdown-demo" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="3 Descripción del conjunto de datos | Análisis Exploratorio de Datos - Detección de fraude" />
+  
+  <meta name="twitter:description" content="Es un ejercicio asignado por el profesor para realizarlo en R, contiene el ejercicio 1, 2 y 3K." />
+  
+
+<meta name="author" content="Alejandra Meneses &amp; Mariangel Yepes" />
+
+
+<meta name="date" content="2026-02-27" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="objetivos.html"/>
+<link rel="next" href="limpieza-y-preparación-de-datos.html"/>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+<script src="libs/kePrint-0.0.1/kePrint.js"></script>
+<link href="libs/lightable-0.0.1/lightable.css" rel="stylesheet" />
+
+
+<style type="text/css">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li><a href="./">EDA</a></li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="1" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i><b>1</b> <strong>Contexto</strong></a></li>
+<li class="chapter" data-level="2" data-path="objetivos.html"><a href="objetivos.html"><i class="fa fa-check"></i><b>2</b> <strong>Objetivos</strong></a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="objetivos.html"><a href="objetivos.html#objetivo-general"><i class="fa fa-check"></i><b>2.1</b> <strong>Objetivo general</strong></a></li>
+<li class="chapter" data-level="2.2" data-path="objetivos.html"><a href="objetivos.html#objetivos-espec%C3%ADficos"><i class="fa fa-check"></i><b>2.2</b> <strong>Objetivos específicos</strong></a></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="descripción-del-conjunto-de-datos.html"><a href="descripción-del-conjunto-de-datos.html"><i class="fa fa-check"></i><b>3</b> <strong>Descripción del conjunto de datos</strong></a></li>
+<li class="chapter" data-level="4" data-path="limpieza-y-preparación-de-datos.html"><a href="limpieza-y-preparación-de-datos.html"><i class="fa fa-check"></i><b>4</b> <strong>Limpieza y preparación de datos</strong></a>
+<ul>
+<li class="chapter" data-level="4.1" data-path="limpieza-y-preparación-de-datos.html"><a href="limpieza-y-preparación-de-datos.html#comprobaci%C3%B3n-de-duplicados"><i class="fa fa-check"></i><b>4.1</b> <strong>Comprobación de duplicados</strong></a></li>
+<li class="chapter" data-level="4.2" data-path="limpieza-y-preparación-de-datos.html"><a href="limpieza-y-preparación-de-datos.html#conteo-de-datos-faltantes-y-porcentaje"><i class="fa fa-check"></i><b>4.2</b> <strong>Conteo de datos faltantes y porcentaje</strong></a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="análisis-exploratorio-de-datos-eda.html"><a href="análisis-exploratorio-de-datos-eda.html"><i class="fa fa-check"></i><b>5</b> <strong>Análisis Exploratorio de Datos (EDA)</strong></a>
+<ul>
+<li class="chapter" data-level="5.1" data-path="análisis-exploratorio-de-datos-eda.html"><a href="análisis-exploratorio-de-datos-eda.html#an%C3%A1lisis-univariado"><i class="fa fa-check"></i><b>5.1</b> <strong>Análisis univariado</strong></a>
+<ul>
+<li class="chapter" data-level="5.1.1" data-path="análisis-exploratorio-de-datos-eda.html"><a href="análisis-exploratorio-de-datos-eda.html#variable-class"><i class="fa fa-check"></i><b>5.1.1</b> <strong>Variable Class</strong></a></li>
+<li class="chapter" data-level="5.1.2" data-path="análisis-exploratorio-de-datos-eda.html"><a href="análisis-exploratorio-de-datos-eda.html#variable-time"><i class="fa fa-check"></i><b>5.1.2</b> <strong>Variable Time</strong></a></li>
+<li class="chapter" data-level="5.1.3" data-path="análisis-exploratorio-de-datos-eda.html"><a href="análisis-exploratorio-de-datos-eda.html#variable-amount"><i class="fa fa-check"></i><b>5.1.3</b> <strong>Variable Amount</strong></a></li>
+<li class="chapter" data-level="5.1.4" data-path="análisis-exploratorio-de-datos-eda.html"><a href="análisis-exploratorio-de-datos-eda.html#variables-v1v28"><i class="fa fa-check"></i><b>5.1.4</b> <strong>Variables V1,…,V28</strong></a></li>
+</ul></li>
+<li class="chapter" data-level="5.2" data-path="análisis-exploratorio-de-datos-eda.html"><a href="análisis-exploratorio-de-datos-eda.html#an%C3%A1lisis-bivariado"><i class="fa fa-check"></i><b>5.2</b> <strong>Análisis bivariado</strong></a>
+<ul>
+<li class="chapter" data-level="5.2.1" data-path="análisis-exploratorio-de-datos-eda.html"><a href="análisis-exploratorio-de-datos-eda.html#time-vs-class"><i class="fa fa-check"></i><b>5.2.1</b> <strong>Time vs Class</strong></a></li>
+<li class="chapter" data-level="5.2.2" data-path="análisis-exploratorio-de-datos-eda.html"><a href="análisis-exploratorio-de-datos-eda.html#variables-v1..v28-vs-class"><i class="fa fa-check"></i><b>5.2.2</b> <strong>Variables V1,..,V28 vs Class</strong></a></li>
+<li class="chapter" data-level="5.2.3" data-path="análisis-exploratorio-de-datos-eda.html"><a href="análisis-exploratorio-de-datos-eda.html#amount-vs-class"><i class="fa fa-check"></i><b>5.2.3</b> <strong>Amount vs Class</strong></a></li>
+</ul></li>
+<li class="chapter" data-level="5.3" data-path="análisis-exploratorio-de-datos-eda.html"><a href="análisis-exploratorio-de-datos-eda.html#an%C3%A1lisis-multivariado"><i class="fa fa-check"></i><b>5.3</b> <strong>Análisis multivariado</strong></a>
+<ul>
+<li class="chapter" data-level="5.3.1" data-path="análisis-exploratorio-de-datos-eda.html"><a href="análisis-exploratorio-de-datos-eda.html#correlaci%C3%B3n"><i class="fa fa-check"></i><b>5.3.1</b> <strong>Correlación</strong></a></li>
+<li class="chapter" data-level="5.3.2" data-path="análisis-exploratorio-de-datos-eda.html"><a href="análisis-exploratorio-de-datos-eda.html#variance-inflation-factor-vif"><i class="fa fa-check"></i><b>5.3.2</b> <strong>Variance Inflation Factor (VIF)</strong></a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="6" data-path="análisis-temporal-de-las-transacciones.html"><a href="análisis-temporal-de-las-transacciones.html"><i class="fa fa-check"></i><b>6</b> <strong>Análisis temporal de las transacciones</strong></a></li>
+<li class="chapter" data-level="7" data-path="conclusión.html"><a href="conclusión.html"><i class="fa fa-check"></i><b>7</b> <strong>Conclusión</strong></a></li>
+<li class="divider"></li>
+<li><a href="https://github.com/rstudio/bookdown" target="blank">Published with bookdown</a></li>
+
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">Análisis Exploratorio de Datos - Detección de fraude</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="descripción-del-conjunto-de-datos" class="section level1 hasAnchor" number="3">
+<h1><span class="header-section-number">3</span> <strong>Descripción del conjunto de datos</strong><a href="descripción-del-conjunto-de-datos.html#descripci%C3%B3n-del-conjunto-de-datos" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<p>El conjunto de datos utilizado corresponde al dataset Credit Card Fraud Detection, disponible públicamente en Kaggle (<a href="https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud" class="uri">https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud</a>). El dataset contiene transacciones realizadas por titulares de tarjetas de crédito europeos durante dos días en septiembre de 2013, con la finalidad de investigar la detección de fraude.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="descripción-del-conjunto-de-datos.html#cb1-1" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">&quot;~/Laboratorio 2/creditcard.csv&quot;</span>)</span>
+<span id="cb1-2"><a href="descripción-del-conjunto-de-datos.html#cb1-2" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="descripción-del-conjunto-de-datos.html#cb1-3" tabindex="-1"></a><span class="fu">head</span>(df) <span class="sc">%&gt;%</span> </span>
+<span id="cb1-4"><a href="descripción-del-conjunto-de-datos.html#cb1-4" tabindex="-1"></a>  <span class="fu">kable</span>(</span>
+<span id="cb1-5"><a href="descripción-del-conjunto-de-datos.html#cb1-5" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">&quot;Primeras observaciones del dataset de fraude con tarjeta de crédito&quot;</span>,</span>
+<span id="cb1-6"><a href="descripción-del-conjunto-de-datos.html#cb1-6" tabindex="-1"></a>    <span class="at">align =</span> <span class="st">&quot;c&quot;</span></span>
+<span id="cb1-7"><a href="descripción-del-conjunto-de-datos.html#cb1-7" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb1-8"><a href="descripción-del-conjunto-de-datos.html#cb1-8" tabindex="-1"></a>  <span class="fu">kable_styling</span>(</span>
+<span id="cb1-9"><a href="descripción-del-conjunto-de-datos.html#cb1-9" tabindex="-1"></a>    <span class="at">bootstrap_options =</span> <span class="fu">c</span>(<span class="st">&quot;striped&quot;</span>, <span class="st">&quot;hover&quot;</span>, <span class="st">&quot;condensed&quot;</span>),</span>
+<span id="cb1-10"><a href="descripción-del-conjunto-de-datos.html#cb1-10" tabindex="-1"></a>    <span class="at">full_width =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb1-11"><a href="descripción-del-conjunto-de-datos.html#cb1-11" tabindex="-1"></a>    <span class="at">position =</span> <span class="st">&quot;center&quot;</span></span>
+<span id="cb1-12"><a href="descripción-del-conjunto-de-datos.html#cb1-12" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span> </span>
+<span id="cb1-13"><a href="descripción-del-conjunto-de-datos.html#cb1-13" tabindex="-1"></a>  <span class="fu">row_spec</span>(<span class="dv">0</span>, <span class="at">bold =</span> <span class="cn">TRUE</span>, <span class="at">background =</span> <span class="st">&quot;steelblue&quot;</span>, <span class="at">color =</span> <span class="st">&quot;white&quot;</span>) <span class="sc">%&gt;%</span> </span>
+<span id="cb1-14"><a href="descripción-del-conjunto-de-datos.html#cb1-14" tabindex="-1"></a>  <span class="fu">scroll_box</span>(<span class="at">height =</span> <span class="st">&quot;300px&quot;</span>)</span></code></pre></div>
+<div style="border: 1px solid #ddd; padding: 0px; overflow-y: scroll; height:300px; ">
+<table class="table table-striped table-hover table-condensed" style="color: black; margin-left: auto; margin-right: auto;">
+<caption>
+<span id="tab:unnamed-chunk-22">Table 3.1: </span><span id="tab:unnamed-chunk-22">Table 3.2: </span>Primeras observaciones del dataset de fraude con tarjeta de crédito
+</caption>
+<thead>
+<tr>
+<th style="text-align:center;font-weight: bold;color: white !important;background-color: steelblue !important;position: sticky; top:0; background-color: #FFFFFF;">
+Time
+</th>
+<th style="text-align:center;font-weight: bold;color: white !important;background-color: steelblue !important;position: sticky; top:0; background-color: #FFFFFF;">
+V1
+</th>
+<th style="text-align:center;font-weight: bold;color: white !important;background-color: steelblue !important;position: sticky; top:0; background-color: #FFFFFF;">
+V2
+</th>
+<th style="text-align:center;font-weight: bold;color: white !important;background-color: steelblue !important;position: sticky; top:0; background-color: #FFFFFF;">
+V3
+</th>
+<th style="text-align:center;font-weight: bold;color: white !important;background-color: steelblue !important;position: sticky; top:0; background-color: #FFFFFF;">
+V4
+</th>
+<th style="text-align:center;font-weight: bold;color: white !important;background-color: steelblue !important;position: sticky; top:0; background-color: #FFFFFF;">
+V5
+</th>
+<th style="text-align:center;font-weight: bold;color: white !important;background-color: steelblue !important;position: sticky; top:0; background-color: #FFFFFF;">
+V6
+</th>
+<th style="text-align:center;font-weight: bold;color: white !important;background-color: steelblue !important;position: sticky; top:0; background-color: #FFFFFF;">
+V7
+</th>
+<th style="text-align:center;font-weight: bold;color: white !important;background-color: steelblue !important;position: sticky; top:0; background-color: #FFFFFF;">
+V8
+</th>
+<th style="text-align:center;font-weight: bold;color: white !important;background-color: steelblue !important;position: sticky; top:0; background-color: #FFFFFF;">
+V9
+</th>
+<th style="text-align:center;font-weight: bold;color: white !important;background-color: steelblue !important;position: sticky; top:0; background-color: #FFFFFF;">
+V10
+</th>
+<th style="text-align:center;font-weight: bold;color: white !important;background-color: steelblue !important;position: sticky; top:0; background-color: #FFFFFF;">
+V11
+</th>
+<th style="text-align:center;font-weight: bold;color: white !important;background-color: steelblue !important;position: sticky; top:0; background-color: #FFFFFF;">
+V12
+</th>
+<th style="text-align:center;font-weight: bold;color: white !important;background-color: steelblue !important;position: sticky; top:0; background-color: #FFFFFF;">
+V13
+</th>
+<th style="text-align:center;font-weight: bold;color: white !important;background-color: steelblue !important;position: sticky; top:0; background-color: #FFFFFF;">
+V14
+</th>
+<th style="text-align:center;font-weight: bold;color: white !important;background-color: steelblue !important;position: sticky; top:0; background-color: #FFFFFF;">
+V15
+</th>
+<th style="text-align:center;font-weight: bold;color: white !important;background-color: steelblue !important;position: sticky; top:0; background-color: #FFFFFF;">
+V16
+</th>
+<th style="text-align:center;font-weight: bold;color: white !important;background-color: steelblue !important;position: sticky; top:0; background-color: #FFFFFF;">
+V17
+</th>
+<th style="text-align:center;font-weight: bold;color: white !important;background-color: steelblue !important;position: sticky; top:0; background-color: #FFFFFF;">
+V18
+</th>
+<th style="text-align:center;font-weight: bold;color: white !important;background-color: steelblue !important;position: sticky; top:0; background-color: #FFFFFF;">
+V19
+</th>
+<th style="text-align:center;font-weight: bold;color: white !important;background-color: steelblue !important;position: sticky; top:0; background-color: #FFFFFF;">
+V20
+</th>
+<th style="text-align:center;font-weight: bold;color: white !important;background-color: steelblue !important;position: sticky; top:0; background-color: #FFFFFF;">
+V21
+</th>
+<th style="text-align:center;font-weight: bold;color: white !important;background-color: steelblue !important;position: sticky; top:0; background-color: #FFFFFF;">
+V22
+</th>
+<th style="text-align:center;font-weight: bold;color: white !important;background-color: steelblue !important;position: sticky; top:0; background-color: #FFFFFF;">
+V23
+</th>
+<th style="text-align:center;font-weight: bold;color: white !important;background-color: steelblue !important;position: sticky; top:0; background-color: #FFFFFF;">
+V24
+</th>
+<th style="text-align:center;font-weight: bold;color: white !important;background-color: steelblue !important;position: sticky; top:0; background-color: #FFFFFF;">
+V25
+</th>
+<th style="text-align:center;font-weight: bold;color: white !important;background-color: steelblue !important;position: sticky; top:0; background-color: #FFFFFF;">
+V26
+</th>
+<th style="text-align:center;font-weight: bold;color: white !important;background-color: steelblue !important;position: sticky; top:0; background-color: #FFFFFF;">
+V27
+</th>
+<th style="text-align:center;font-weight: bold;color: white !important;background-color: steelblue !important;position: sticky; top:0; background-color: #FFFFFF;">
+V28
+</th>
+<th style="text-align:center;font-weight: bold;color: white !important;background-color: steelblue !important;position: sticky; top:0; background-color: #FFFFFF;">
+Amount
+</th>
+<th style="text-align:center;font-weight: bold;color: white !important;background-color: steelblue !important;position: sticky; top:0; background-color: #FFFFFF;">
+Class
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center;">
+0
+</td>
+<td style="text-align:center;">
+-1.3598071
+</td>
+<td style="text-align:center;">
+-0.0727812
+</td>
+<td style="text-align:center;">
+2.5363467
+</td>
+<td style="text-align:center;">
+1.3781552
+</td>
+<td style="text-align:center;">
+-0.3383208
+</td>
+<td style="text-align:center;">
+0.4623878
+</td>
+<td style="text-align:center;">
+0.2395986
+</td>
+<td style="text-align:center;">
+0.0986979
+</td>
+<td style="text-align:center;">
+0.3637870
+</td>
+<td style="text-align:center;">
+0.0907942
+</td>
+<td style="text-align:center;">
+-0.5515995
+</td>
+<td style="text-align:center;">
+-0.6178009
+</td>
+<td style="text-align:center;">
+-0.9913898
+</td>
+<td style="text-align:center;">
+-0.3111694
+</td>
+<td style="text-align:center;">
+1.4681770
+</td>
+<td style="text-align:center;">
+-0.4704005
+</td>
+<td style="text-align:center;">
+0.2079712
+</td>
+<td style="text-align:center;">
+0.0257906
+</td>
+<td style="text-align:center;">
+0.4039930
+</td>
+<td style="text-align:center;">
+0.2514121
+</td>
+<td style="text-align:center;">
+-0.0183068
+</td>
+<td style="text-align:center;">
+0.2778376
+</td>
+<td style="text-align:center;">
+-0.1104739
+</td>
+<td style="text-align:center;">
+0.0669281
+</td>
+<td style="text-align:center;">
+0.1285394
+</td>
+<td style="text-align:center;">
+-0.1891148
+</td>
+<td style="text-align:center;">
+0.1335584
+</td>
+<td style="text-align:center;">
+-0.0210531
+</td>
+<td style="text-align:center;">
+149.62
+</td>
+<td style="text-align:center;">
+0
+</td>
+</tr>
+<tr>
+<td style="text-align:center;">
+0
+</td>
+<td style="text-align:center;">
+1.1918571
+</td>
+<td style="text-align:center;">
+0.2661507
+</td>
+<td style="text-align:center;">
+0.1664801
+</td>
+<td style="text-align:center;">
+0.4481541
+</td>
+<td style="text-align:center;">
+0.0600176
+</td>
+<td style="text-align:center;">
+-0.0823608
+</td>
+<td style="text-align:center;">
+-0.0788030
+</td>
+<td style="text-align:center;">
+0.0851017
+</td>
+<td style="text-align:center;">
+-0.2554251
+</td>
+<td style="text-align:center;">
+-0.1669744
+</td>
+<td style="text-align:center;">
+1.6127267
+</td>
+<td style="text-align:center;">
+1.0652353
+</td>
+<td style="text-align:center;">
+0.4890950
+</td>
+<td style="text-align:center;">
+-0.1437723
+</td>
+<td style="text-align:center;">
+0.6355581
+</td>
+<td style="text-align:center;">
+0.4639170
+</td>
+<td style="text-align:center;">
+-0.1148047
+</td>
+<td style="text-align:center;">
+-0.1833613
+</td>
+<td style="text-align:center;">
+-0.1457830
+</td>
+<td style="text-align:center;">
+-0.0690831
+</td>
+<td style="text-align:center;">
+-0.2257752
+</td>
+<td style="text-align:center;">
+-0.6386720
+</td>
+<td style="text-align:center;">
+0.1012880
+</td>
+<td style="text-align:center;">
+-0.3398465
+</td>
+<td style="text-align:center;">
+0.1671704
+</td>
+<td style="text-align:center;">
+0.1258945
+</td>
+<td style="text-align:center;">
+-0.0089831
+</td>
+<td style="text-align:center;">
+0.0147242
+</td>
+<td style="text-align:center;">
+2.69
+</td>
+<td style="text-align:center;">
+0
+</td>
+</tr>
+<tr>
+<td style="text-align:center;">
+1
+</td>
+<td style="text-align:center;">
+-1.3583541
+</td>
+<td style="text-align:center;">
+-1.3401631
+</td>
+<td style="text-align:center;">
+1.7732093
+</td>
+<td style="text-align:center;">
+0.3797796
+</td>
+<td style="text-align:center;">
+-0.5031981
+</td>
+<td style="text-align:center;">
+1.8004994
+</td>
+<td style="text-align:center;">
+0.7914610
+</td>
+<td style="text-align:center;">
+0.2476758
+</td>
+<td style="text-align:center;">
+-1.5146543
+</td>
+<td style="text-align:center;">
+0.2076429
+</td>
+<td style="text-align:center;">
+0.6245015
+</td>
+<td style="text-align:center;">
+0.0660837
+</td>
+<td style="text-align:center;">
+0.7172927
+</td>
+<td style="text-align:center;">
+-0.1659459
+</td>
+<td style="text-align:center;">
+2.3458649
+</td>
+<td style="text-align:center;">
+-2.8900832
+</td>
+<td style="text-align:center;">
+1.1099694
+</td>
+<td style="text-align:center;">
+-0.1213593
+</td>
+<td style="text-align:center;">
+-2.2618571
+</td>
+<td style="text-align:center;">
+0.5249797
+</td>
+<td style="text-align:center;">
+0.2479982
+</td>
+<td style="text-align:center;">
+0.7716794
+</td>
+<td style="text-align:center;">
+0.9094123
+</td>
+<td style="text-align:center;">
+-0.6892810
+</td>
+<td style="text-align:center;">
+-0.3276418
+</td>
+<td style="text-align:center;">
+-0.1390966
+</td>
+<td style="text-align:center;">
+-0.0553528
+</td>
+<td style="text-align:center;">
+-0.0597518
+</td>
+<td style="text-align:center;">
+378.66
+</td>
+<td style="text-align:center;">
+0
+</td>
+</tr>
+<tr>
+<td style="text-align:center;">
+1
+</td>
+<td style="text-align:center;">
+-0.9662717
+</td>
+<td style="text-align:center;">
+-0.1852260
+</td>
+<td style="text-align:center;">
+1.7929933
+</td>
+<td style="text-align:center;">
+-0.8632913
+</td>
+<td style="text-align:center;">
+-0.0103089
+</td>
+<td style="text-align:center;">
+1.2472032
+</td>
+<td style="text-align:center;">
+0.2376089
+</td>
+<td style="text-align:center;">
+0.3774359
+</td>
+<td style="text-align:center;">
+-1.3870241
+</td>
+<td style="text-align:center;">
+-0.0549519
+</td>
+<td style="text-align:center;">
+-0.2264873
+</td>
+<td style="text-align:center;">
+0.1782282
+</td>
+<td style="text-align:center;">
+0.5077569
+</td>
+<td style="text-align:center;">
+-0.2879237
+</td>
+<td style="text-align:center;">
+-0.6314181
+</td>
+<td style="text-align:center;">
+-1.0596472
+</td>
+<td style="text-align:center;">
+-0.6840928
+</td>
+<td style="text-align:center;">
+1.9657750
+</td>
+<td style="text-align:center;">
+-1.2326220
+</td>
+<td style="text-align:center;">
+-0.2080378
+</td>
+<td style="text-align:center;">
+-0.1083005
+</td>
+<td style="text-align:center;">
+0.0052736
+</td>
+<td style="text-align:center;">
+-0.1903205
+</td>
+<td style="text-align:center;">
+-1.1755753
+</td>
+<td style="text-align:center;">
+0.6473760
+</td>
+<td style="text-align:center;">
+-0.2219288
+</td>
+<td style="text-align:center;">
+0.0627228
+</td>
+<td style="text-align:center;">
+0.0614576
+</td>
+<td style="text-align:center;">
+123.50
+</td>
+<td style="text-align:center;">
+0
+</td>
+</tr>
+<tr>
+<td style="text-align:center;">
+2
+</td>
+<td style="text-align:center;">
+-1.1582331
+</td>
+<td style="text-align:center;">
+0.8777368
+</td>
+<td style="text-align:center;">
+1.5487178
+</td>
+<td style="text-align:center;">
+0.4030339
+</td>
+<td style="text-align:center;">
+-0.4071934
+</td>
+<td style="text-align:center;">
+0.0959215
+</td>
+<td style="text-align:center;">
+0.5929407
+</td>
+<td style="text-align:center;">
+-0.2705327
+</td>
+<td style="text-align:center;">
+0.8177393
+</td>
+<td style="text-align:center;">
+0.7530744
+</td>
+<td style="text-align:center;">
+-0.8228429
+</td>
+<td style="text-align:center;">
+0.5381956
+</td>
+<td style="text-align:center;">
+1.3458516
+</td>
+<td style="text-align:center;">
+-1.1196698
+</td>
+<td style="text-align:center;">
+0.1751211
+</td>
+<td style="text-align:center;">
+-0.4514492
+</td>
+<td style="text-align:center;">
+-0.2370332
+</td>
+<td style="text-align:center;">
+-0.0381948
+</td>
+<td style="text-align:center;">
+0.8034869
+</td>
+<td style="text-align:center;">
+0.4085424
+</td>
+<td style="text-align:center;">
+-0.0094307
+</td>
+<td style="text-align:center;">
+0.7982785
+</td>
+<td style="text-align:center;">
+-0.1374581
+</td>
+<td style="text-align:center;">
+0.1412670
+</td>
+<td style="text-align:center;">
+-0.2060096
+</td>
+<td style="text-align:center;">
+0.5022922
+</td>
+<td style="text-align:center;">
+0.2194222
+</td>
+<td style="text-align:center;">
+0.2151531
+</td>
+<td style="text-align:center;">
+69.99
+</td>
+<td style="text-align:center;">
+0
+</td>
+</tr>
+<tr>
+<td style="text-align:center;">
+2
+</td>
+<td style="text-align:center;">
+-0.4259659
+</td>
+<td style="text-align:center;">
+0.9605230
+</td>
+<td style="text-align:center;">
+1.1411093
+</td>
+<td style="text-align:center;">
+-0.1682521
+</td>
+<td style="text-align:center;">
+0.4209869
+</td>
+<td style="text-align:center;">
+-0.0297276
+</td>
+<td style="text-align:center;">
+0.4762009
+</td>
+<td style="text-align:center;">
+0.2603143
+</td>
+<td style="text-align:center;">
+-0.5686714
+</td>
+<td style="text-align:center;">
+-0.3714072
+</td>
+<td style="text-align:center;">
+1.3412620
+</td>
+<td style="text-align:center;">
+0.3598938
+</td>
+<td style="text-align:center;">
+-0.3580907
+</td>
+<td style="text-align:center;">
+-0.1371337
+</td>
+<td style="text-align:center;">
+0.5176168
+</td>
+<td style="text-align:center;">
+0.4017259
+</td>
+<td style="text-align:center;">
+-0.0581328
+</td>
+<td style="text-align:center;">
+0.0686531
+</td>
+<td style="text-align:center;">
+-0.0331938
+</td>
+<td style="text-align:center;">
+0.0849677
+</td>
+<td style="text-align:center;">
+-0.2082535
+</td>
+<td style="text-align:center;">
+-0.5598248
+</td>
+<td style="text-align:center;">
+-0.0263977
+</td>
+<td style="text-align:center;">
+-0.3714266
+</td>
+<td style="text-align:center;">
+-0.2327938
+</td>
+<td style="text-align:center;">
+0.1059148
+</td>
+<td style="text-align:center;">
+0.2538442
+</td>
+<td style="text-align:center;">
+0.0810803
+</td>
+<td style="text-align:center;">
+3.67
+</td>
+<td style="text-align:center;">
+0
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="descripción-del-conjunto-de-datos.html#cb2-1" tabindex="-1"></a><span class="fu">dim</span>(df)</span></code></pre></div>
+<pre><code>## [1] 284807     31</code></pre>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="descripción-del-conjunto-de-datos.html#cb4-1" tabindex="-1"></a><span class="fu">names</span>(df)</span></code></pre></div>
+<pre><code>##  [1] &quot;Time&quot;   &quot;V1&quot;     &quot;V2&quot;     &quot;V3&quot;     &quot;V4&quot;     &quot;V5&quot;     &quot;V6&quot;     &quot;V7&quot;     &quot;V8&quot;     &quot;V9&quot;     &quot;V10&quot;    &quot;V11&quot;    &quot;V12&quot;    &quot;V13&quot;    &quot;V14&quot;    &quot;V15&quot;    &quot;V16&quot;    &quot;V17&quot;   
+## [19] &quot;V18&quot;    &quot;V19&quot;    &quot;V20&quot;    &quot;V21&quot;    &quot;V22&quot;    &quot;V23&quot;    &quot;V24&quot;    &quot;V25&quot;    &quot;V26&quot;    &quot;V27&quot;    &quot;V28&quot;    &quot;Amount&quot; &quot;Class&quot;</code></pre>
+<p><strong><em>Información de atributos (por orden)</em></strong>:</p>
+<p><strong>Numéricas</strong></p>
+<ul>
+<li><p><strong>Time</strong>: Tiempo en segundos transcurridos entre esta transacción y la primera transacción en el dataset .</p></li>
+<li><p><strong>V1 – V28</strong>: Componentes principales obtenidos mediante Análisis de Componentes Principales (PCA) para proteger la confidencialidad de las variables originales.</p></li>
+<li><p><strong>Amount</strong>: Monto de la transacción.</p></li>
+</ul>
+<p><strong>Categóricas</strong></p>
+<ul>
+<li><strong>Class</strong>: Variable respuesta (1 = fraude, 0 = no fraude).</li>
+</ul>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="descripción-del-conjunto-de-datos.html#cb6-1" tabindex="-1"></a><span class="fu">glimpse</span>(df)</span></code></pre></div>
+<pre><code>## Rows: 284,807
+## Columns: 31
+## $ Time   &lt;dbl&gt; 0, 0, 1, 1, 2, 2, 4, 7, 7, 9, 10, 10, 10, 11, 12, 12, 12, 13, 14, 15, 16, 17, 18, 18, 22, 22, 23, 23, 23, 23, 24, 25, 26, 26, 26, 26, 27, 27, 29, 29, 32, …
+## $ V1     &lt;dbl&gt; -1.3598071, 1.1918571, -1.3583541, -0.9662717, -1.1582331, -0.4259659, 1.2296576, -0.6442694, -0.8942861, -0.3382618, 1.4490438, 0.3849782, 1.2499987, 1.0…
+## $ V2     &lt;dbl&gt; -0.07278117, 0.26615071, -1.34016307, -0.18522601, 0.87773675, 0.96052304, 0.14100351, 1.41796355, 0.28615720, 1.11959338, -1.17633883, 0.61610946, -1.221…
+## $ V3     &lt;dbl&gt; 2.53634674, 0.16648011, 1.77320934, 1.79299334, 1.54871785, 1.14110934, 0.04537077, 1.07438038, -0.11319221, 1.04436655, 0.91385983, -0.87429970, 0.383930…
+## $ V4     &lt;dbl&gt; 1.37815522, 0.44815408, 0.37977959, -0.86329128, 0.40303393, -0.16825208, 1.20261274, -0.49219902, -0.27152613, -0.22218728, -1.37566665, -0.09401863, -1.…
+## $ V5     &lt;dbl&gt; -0.338320770, 0.060017649, -0.503198133, -0.010308880, -0.407193377, 0.420986881, 0.191880989, 0.948934095, 2.669598660, 0.499360806, -1.971383165, 2.9245…
+## $ V6     &lt;dbl&gt; 0.46238778, -0.08236081, 1.80049938, 1.24720317, 0.09592146, -0.02972755, 0.27270812, 0.42811846, 3.72181806, -0.24676110, -0.62915214, 3.31702717, -0.753…
+## $ V7     &lt;dbl&gt; 0.239598554, -0.078802983, 0.791460956, 0.237608940, 0.592940745, 0.476200949, -0.005159003, 1.120631358, 0.370145128, 0.651583206, -1.423235601, 0.470454…
+## $ V8     &lt;dbl&gt; 0.098697901, 0.085101655, 0.247675787, 0.377435875, -0.270532677, 0.260314333, 0.081212940, -3.807864239, 0.851084443, 0.069538587, 0.048455888, 0.5382472…
+## $ V9     &lt;dbl&gt; 0.36378697, -0.25542513, -1.51465432, -1.38702406, 0.81773931, -0.56867138, 0.46495999, 0.61537473, -0.39204759, -0.73672732, -1.72040839, -0.55889461, -2…
+## $ V10    &lt;dbl&gt; 0.09079417, -0.16697441, 0.20764287, -0.05495192, 0.75307443, -0.37140720, -0.09925432, 1.24937618, -0.41043043, -0.36684564, 1.62665906, 0.30975539, 1.32…
+## $ V11    &lt;dbl&gt; -0.551599533, 1.612726661, 0.624501459, -0.226487264, -0.822842878, 1.341261980, -1.416907243, -0.619467796, -0.705116587, 1.017614468, 1.199643950, -0.25…
+## $ V12    &lt;dbl&gt; -0.61780086, 1.06523531, 0.06608369, 0.17822823, 0.53819555, 0.35989384, -0.15382583, 0.29147435, -0.11045226, 0.83638957, -0.67143978, -0.32614323, -0.24…
+## $ V13    &lt;dbl&gt; -0.99138985, 0.48909502, 0.71729273, 0.50775687, 1.34585159, -0.35809065, -0.75106272, 1.75796421, -0.28625363, 1.00684351, -0.51394715, -0.09004672, 1.20…
+## $ V14    &lt;dbl&gt; -0.31116935, -0.14377230, -0.16594592, -0.28792375, -1.11966983, -0.13713370, 0.16737196, -1.32386522, 0.07435536, -0.44352282, -0.09504505, 0.36283237, -…
+## $ V15    &lt;dbl&gt; 1.468176972, 0.635558093, 2.345864949, -0.631418118, 0.175121130, 0.517616807, 0.050143594, 0.686132504, -0.328783050, 0.150219101, 0.230930409, 0.9289036…
+## $ V16    &lt;dbl&gt; -0.470400525, 0.463917041, -2.890083194, -1.059647245, -0.451449183, 0.401725896, -0.443586798, -0.076126999, -0.210077268, 0.739452777, 0.031967467, -0.1…
+## $ V17    &lt;dbl&gt; 0.207971242, -0.114804663, 1.109969379, -0.684092786, -0.237033239, -0.058132823, 0.002820512, -1.222127345, -0.499767969, -0.540979922, 0.253414716, -0.8…
+## $ V18    &lt;dbl&gt; 0.02579058, -0.18336127, -0.12135931, 1.96577500, -0.03819479, 0.06865315, -0.61198734, -0.35822157, 0.11876486, 0.47667726, 0.85434381, 0.35998539, -0.84…
+## $ V19    &lt;dbl&gt; 0.403992960, -0.145783041, -2.261857095, -1.232621970, 0.803486925, -0.033193788, -0.045575045, 0.324504731, 0.570328167, 0.451772964, -0.221365414, 0.707…
+## $ V20    &lt;dbl&gt; 0.251412098, -0.069083135, 0.524979725, -0.208037781, 0.408542360, 0.084967672, -0.219632553, -0.156741852, 0.052735669, 0.203711455, -0.387226474, 0.1259…
+## $ V21    &lt;dbl&gt; -0.018306778, -0.225775248, 0.247998153, -0.108300452, -0.009430697, -0.208253515, -0.167716266, 1.943465340, -0.073425100, -0.246913937, -0.009301897, 0.…
+## $ V22    &lt;dbl&gt; 0.277837576, -0.638671953, 0.771679402, 0.005273597, 0.798278495, -0.559824796, -0.270709726, -1.015454710, -0.268091632, -0.633752642, 0.313894411, 0.238…
+## $ V23    &lt;dbl&gt; -0.110473910, 0.101288021, 0.909412262, -0.190320519, -0.137458080, -0.026397668, -0.154103787, 0.057503530, -0.204232670, -0.120794084, 0.027740158, 0.00…
+## $ V24    &lt;dbl&gt; 0.0669280749, -0.3398464755, -0.6892809565, -1.1755753319, 0.1412669838, -0.3714265832, -0.7800554150, -0.6497090056, 1.0115918019, -0.3850499253, 0.50051…
+## $ V25    &lt;dbl&gt; 0.1285393583, 0.1671704044, -0.3276418337, 0.6473760346, -0.2060095876, -0.2327938167, 0.7501369358, -0.4152665662, 0.3732046801, -0.0697330460, 0.2513673…
+## $ V26    &lt;dbl&gt; -0.18911484, 0.12589453, -0.13909657, -0.22192884, 0.50229222, 0.10591478, -0.25723685, -0.05163430, -0.38415731, 0.09419883, -0.12947795, -0.49220830, -0…
+## $ V27    &lt;dbl&gt; 0.1335583767, -0.0089830991, -0.0553527940, 0.0627228487, 0.2194222295, 0.2538442247, 0.0345074297, -1.2069210809, 0.0117473565, 0.2462193046, 0.042849870…
+## $ V28    &lt;dbl&gt; -0.021053053, 0.014724169, -0.059751841, 0.061457629, 0.215153147, 0.081080257, 0.005167769, -1.085339188, 0.142404330, 0.083075649, 0.016253262, -0.05433…
+## $ Amount &lt;dbl&gt; 149.62, 2.69, 378.66, 123.50, 69.99, 3.67, 4.99, 40.80, 93.20, 3.68, 7.80, 9.99, 121.50, 27.50, 58.80, 15.99, 12.99, 0.89, 46.80, 5.00, 231.71, 34.09, 2.2…
+## $ Class  &lt;dbl&gt; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0…</code></pre>
+<p>Se observa que se está interpretando <strong>Class</strong> como númerica a pesar de ser categórica, por lo que se hace la debida transformación.</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="descripción-del-conjunto-de-datos.html#cb8-1" tabindex="-1"></a>df<span class="sc">$</span>Class <span class="ot">&lt;-</span> <span class="fu">as.factor</span>(df<span class="sc">$</span>Class)</span>
+<span id="cb8-2"><a href="descripción-del-conjunto-de-datos.html#cb8-2" tabindex="-1"></a><span class="fu">glimpse</span>(df)</span></code></pre></div>
+<pre><code>## Rows: 284,807
+## Columns: 31
+## $ Time   &lt;dbl&gt; 0, 0, 1, 1, 2, 2, 4, 7, 7, 9, 10, 10, 10, 11, 12, 12, 12, 13, 14, 15, 16, 17, 18, 18, 22, 22, 23, 23, 23, 23, 24, 25, 26, 26, 26, 26, 27, 27, 29, 29, 32, …
+## $ V1     &lt;dbl&gt; -1.3598071, 1.1918571, -1.3583541, -0.9662717, -1.1582331, -0.4259659, 1.2296576, -0.6442694, -0.8942861, -0.3382618, 1.4490438, 0.3849782, 1.2499987, 1.0…
+## $ V2     &lt;dbl&gt; -0.07278117, 0.26615071, -1.34016307, -0.18522601, 0.87773675, 0.96052304, 0.14100351, 1.41796355, 0.28615720, 1.11959338, -1.17633883, 0.61610946, -1.221…
+## $ V3     &lt;dbl&gt; 2.53634674, 0.16648011, 1.77320934, 1.79299334, 1.54871785, 1.14110934, 0.04537077, 1.07438038, -0.11319221, 1.04436655, 0.91385983, -0.87429970, 0.383930…
+## $ V4     &lt;dbl&gt; 1.37815522, 0.44815408, 0.37977959, -0.86329128, 0.40303393, -0.16825208, 1.20261274, -0.49219902, -0.27152613, -0.22218728, -1.37566665, -0.09401863, -1.…
+## $ V5     &lt;dbl&gt; -0.338320770, 0.060017649, -0.503198133, -0.010308880, -0.407193377, 0.420986881, 0.191880989, 0.948934095, 2.669598660, 0.499360806, -1.971383165, 2.9245…
+## $ V6     &lt;dbl&gt; 0.46238778, -0.08236081, 1.80049938, 1.24720317, 0.09592146, -0.02972755, 0.27270812, 0.42811846, 3.72181806, -0.24676110, -0.62915214, 3.31702717, -0.753…
+## $ V7     &lt;dbl&gt; 0.239598554, -0.078802983, 0.791460956, 0.237608940, 0.592940745, 0.476200949, -0.005159003, 1.120631358, 0.370145128, 0.651583206, -1.423235601, 0.470454…
+## $ V8     &lt;dbl&gt; 0.098697901, 0.085101655, 0.247675787, 0.377435875, -0.270532677, 0.260314333, 0.081212940, -3.807864239, 0.851084443, 0.069538587, 0.048455888, 0.5382472…
+## $ V9     &lt;dbl&gt; 0.36378697, -0.25542513, -1.51465432, -1.38702406, 0.81773931, -0.56867138, 0.46495999, 0.61537473, -0.39204759, -0.73672732, -1.72040839, -0.55889461, -2…
+## $ V10    &lt;dbl&gt; 0.09079417, -0.16697441, 0.20764287, -0.05495192, 0.75307443, -0.37140720, -0.09925432, 1.24937618, -0.41043043, -0.36684564, 1.62665906, 0.30975539, 1.32…
+## $ V11    &lt;dbl&gt; -0.551599533, 1.612726661, 0.624501459, -0.226487264, -0.822842878, 1.341261980, -1.416907243, -0.619467796, -0.705116587, 1.017614468, 1.199643950, -0.25…
+## $ V12    &lt;dbl&gt; -0.61780086, 1.06523531, 0.06608369, 0.17822823, 0.53819555, 0.35989384, -0.15382583, 0.29147435, -0.11045226, 0.83638957, -0.67143978, -0.32614323, -0.24…
+## $ V13    &lt;dbl&gt; -0.99138985, 0.48909502, 0.71729273, 0.50775687, 1.34585159, -0.35809065, -0.75106272, 1.75796421, -0.28625363, 1.00684351, -0.51394715, -0.09004672, 1.20…
+## $ V14    &lt;dbl&gt; -0.31116935, -0.14377230, -0.16594592, -0.28792375, -1.11966983, -0.13713370, 0.16737196, -1.32386522, 0.07435536, -0.44352282, -0.09504505, 0.36283237, -…
+## $ V15    &lt;dbl&gt; 1.468176972, 0.635558093, 2.345864949, -0.631418118, 0.175121130, 0.517616807, 0.050143594, 0.686132504, -0.328783050, 0.150219101, 0.230930409, 0.9289036…
+## $ V16    &lt;dbl&gt; -0.470400525, 0.463917041, -2.890083194, -1.059647245, -0.451449183, 0.401725896, -0.443586798, -0.076126999, -0.210077268, 0.739452777, 0.031967467, -0.1…
+## $ V17    &lt;dbl&gt; 0.207971242, -0.114804663, 1.109969379, -0.684092786, -0.237033239, -0.058132823, 0.002820512, -1.222127345, -0.499767969, -0.540979922, 0.253414716, -0.8…
+## $ V18    &lt;dbl&gt; 0.02579058, -0.18336127, -0.12135931, 1.96577500, -0.03819479, 0.06865315, -0.61198734, -0.35822157, 0.11876486, 0.47667726, 0.85434381, 0.35998539, -0.84…
+## $ V19    &lt;dbl&gt; 0.403992960, -0.145783041, -2.261857095, -1.232621970, 0.803486925, -0.033193788, -0.045575045, 0.324504731, 0.570328167, 0.451772964, -0.221365414, 0.707…
+## $ V20    &lt;dbl&gt; 0.251412098, -0.069083135, 0.524979725, -0.208037781, 0.408542360, 0.084967672, -0.219632553, -0.156741852, 0.052735669, 0.203711455, -0.387226474, 0.1259…
+## $ V21    &lt;dbl&gt; -0.018306778, -0.225775248, 0.247998153, -0.108300452, -0.009430697, -0.208253515, -0.167716266, 1.943465340, -0.073425100, -0.246913937, -0.009301897, 0.…
+## $ V22    &lt;dbl&gt; 0.277837576, -0.638671953, 0.771679402, 0.005273597, 0.798278495, -0.559824796, -0.270709726, -1.015454710, -0.268091632, -0.633752642, 0.313894411, 0.238…
+## $ V23    &lt;dbl&gt; -0.110473910, 0.101288021, 0.909412262, -0.190320519, -0.137458080, -0.026397668, -0.154103787, 0.057503530, -0.204232670, -0.120794084, 0.027740158, 0.00…
+## $ V24    &lt;dbl&gt; 0.0669280749, -0.3398464755, -0.6892809565, -1.1755753319, 0.1412669838, -0.3714265832, -0.7800554150, -0.6497090056, 1.0115918019, -0.3850499253, 0.50051…
+## $ V25    &lt;dbl&gt; 0.1285393583, 0.1671704044, -0.3276418337, 0.6473760346, -0.2060095876, -0.2327938167, 0.7501369358, -0.4152665662, 0.3732046801, -0.0697330460, 0.2513673…
+## $ V26    &lt;dbl&gt; -0.18911484, 0.12589453, -0.13909657, -0.22192884, 0.50229222, 0.10591478, -0.25723685, -0.05163430, -0.38415731, 0.09419883, -0.12947795, -0.49220830, -0…
+## $ V27    &lt;dbl&gt; 0.1335583767, -0.0089830991, -0.0553527940, 0.0627228487, 0.2194222295, 0.2538442247, 0.0345074297, -1.2069210809, 0.0117473565, 0.2462193046, 0.042849870…
+## $ V28    &lt;dbl&gt; -0.021053053, 0.014724169, -0.059751841, 0.061457629, 0.215153147, 0.081080257, 0.005167769, -1.085339188, 0.142404330, 0.083075649, 0.016253262, -0.05433…
+## $ Amount &lt;dbl&gt; 149.62, 2.69, 378.66, 123.50, 69.99, 3.67, 4.99, 40.80, 93.20, 3.68, 7.80, 9.99, 121.50, 27.50, 58.80, 15.99, 12.99, 0.89, 46.80, 5.00, 231.71, 34.09, 2.2…
+## $ Class  &lt;fct&gt; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0…</code></pre>
+<p><strong>Tabla de operacionalización de variables</strong>*</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="descripción-del-conjunto-de-datos.html#cb10-1" tabindex="-1"></a>descripcion_variables <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb10-2"><a href="descripción-del-conjunto-de-datos.html#cb10-2" tabindex="-1"></a>  <span class="st">&quot;Variable&quot;</span> <span class="ot">=</span> <span class="fu">c</span>(<span class="st">&quot;Time&quot;</span>, <span class="st">&quot;V1 – V28&quot;</span>, <span class="st">&quot;Amount&quot;</span>, <span class="st">&quot;Class&quot;</span>),</span>
+<span id="cb10-3"><a href="descripción-del-conjunto-de-datos.html#cb10-3" tabindex="-1"></a>  </span>
+<span id="cb10-4"><a href="descripción-del-conjunto-de-datos.html#cb10-4" tabindex="-1"></a>  <span class="st">&quot;Definición&quot;</span> <span class="ot">=</span> <span class="fu">c</span>(<span class="st">&quot;Tiempo en segundos transcurridos desde la primera transacción del dataset.&quot;</span>, <span class="st">&quot;Componentes principales obtenidas mediante PCA para anonimizar las variables originales.&quot;</span>, <span class="st">&quot;Monto de la transacción.&quot;</span>, <span class="st">&quot;Indicador de fraude (1 = fraude, 0 = no fraude).&quot;</span>),</span>
+<span id="cb10-5"><a href="descripción-del-conjunto-de-datos.html#cb10-5" tabindex="-1"></a>  </span>
+<span id="cb10-6"><a href="descripción-del-conjunto-de-datos.html#cb10-6" tabindex="-1"></a>  <span class="st">&quot;Naturaleza&quot;</span> <span class="ot">=</span> <span class="fu">c</span>(<span class="st">&quot;Cuantitativa continua&quot;</span>, <span class="st">&quot;Cuantitativa continua&quot;</span>, <span class="st">&quot;Cuantitativa continua&quot;</span>, <span class="st">&quot;Cualitativa&quot;</span>),</span>
+<span id="cb10-7"><a href="descripción-del-conjunto-de-datos.html#cb10-7" tabindex="-1"></a>  </span>
+<span id="cb10-8"><a href="descripción-del-conjunto-de-datos.html#cb10-8" tabindex="-1"></a>  <span class="st">&quot;Nivel de medición&quot;</span> <span class="ot">=</span> <span class="fu">c</span>(<span class="st">&quot;De razón&quot;</span>, <span class="st">&quot;De intervalo&quot;</span>, <span class="st">&quot;De razón&quot;</span>, <span class="st">&quot;Nominal dicotómica&quot;</span>),</span>
+<span id="cb10-9"><a href="descripción-del-conjunto-de-datos.html#cb10-9" tabindex="-1"></a>  </span>
+<span id="cb10-10"><a href="descripción-del-conjunto-de-datos.html#cb10-10" tabindex="-1"></a>  <span class="st">&quot;Criterio de clasificación&quot;</span> <span class="ot">=</span> <span class="fu">c</span>(<span class="st">&quot;Valor numérico ≥ 0 medido en segundos.&quot;</span>, <span class="st">&quot;Valores reales centrados obtenidos por combinación lineal.&quot;</span>, <span class="st">&quot;Valor numérico ≥ 0 expresado en unidades monetarias.&quot;</span>, <span class="st">&quot;Variable binaria (0 = no fraude, 1 = fraude).&quot;</span>)</span>
+<span id="cb10-11"><a href="descripción-del-conjunto-de-datos.html#cb10-11" tabindex="-1"></a>)</span>
+<span id="cb10-12"><a href="descripción-del-conjunto-de-datos.html#cb10-12" tabindex="-1"></a></span>
+<span id="cb10-13"><a href="descripción-del-conjunto-de-datos.html#cb10-13" tabindex="-1"></a><span class="fu">colnames</span>(descripcion_variables) <span class="ot">=</span> <span class="fu">gsub</span>(<span class="st">&quot;</span><span class="sc">\\</span><span class="st">.&quot;</span>, <span class="st">&quot; &quot;</span>, <span class="fu">colnames</span>(descripcion_variables)) </span>
+<span id="cb10-14"><a href="descripción-del-conjunto-de-datos.html#cb10-14" tabindex="-1"></a></span>
+<span id="cb10-15"><a href="descripción-del-conjunto-de-datos.html#cb10-15" tabindex="-1"></a><span class="fu">kable</span>(descripcion_variables,</span>
+<span id="cb10-16"><a href="descripción-del-conjunto-de-datos.html#cb10-16" tabindex="-1"></a>      <span class="at">caption =</span> <span class="st">&quot;Tabla de Operacionalización de Variables - Fraude con tarjeta de crédito&quot;</span>,</span>
+<span id="cb10-17"><a href="descripción-del-conjunto-de-datos.html#cb10-17" tabindex="-1"></a>      <span class="at">align =</span> <span class="st">&quot;c&quot;</span></span>
+<span id="cb10-18"><a href="descripción-del-conjunto-de-datos.html#cb10-18" tabindex="-1"></a>) <span class="sc">%&gt;%</span></span>
+<span id="cb10-19"><a href="descripción-del-conjunto-de-datos.html#cb10-19" tabindex="-1"></a>  <span class="fu">kable_styling</span>(</span>
+<span id="cb10-20"><a href="descripción-del-conjunto-de-datos.html#cb10-20" tabindex="-1"></a>    <span class="at">bootstrap_options =</span> <span class="fu">c</span>(<span class="st">&quot;striped&quot;</span>, <span class="st">&quot;hover&quot;</span>, <span class="st">&quot;condensed&quot;</span>),</span>
+<span id="cb10-21"><a href="descripción-del-conjunto-de-datos.html#cb10-21" tabindex="-1"></a>    <span class="at">full_width =</span> <span class="cn">FALSE</span>,   </span>
+<span id="cb10-22"><a href="descripción-del-conjunto-de-datos.html#cb10-22" tabindex="-1"></a>    <span class="at">position =</span> <span class="st">&quot;center&quot;</span></span>
+<span id="cb10-23"><a href="descripción-del-conjunto-de-datos.html#cb10-23" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span> </span>
+<span id="cb10-24"><a href="descripción-del-conjunto-de-datos.html#cb10-24" tabindex="-1"></a>  <span class="fu">row_spec</span>(<span class="dv">0</span>, <span class="at">bold =</span> <span class="cn">TRUE</span>, <span class="at">background =</span> <span class="st">&quot;steelblue&quot;</span>, <span class="at">color =</span> <span class="st">&quot;white&quot;</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb10-25"><a href="descripción-del-conjunto-de-datos.html#cb10-25" tabindex="-1"></a>  <span class="fu">column_spec</span>(<span class="dv">4</span>, <span class="at">width =</span> <span class="st">&quot;180px&quot;</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb10-26"><a href="descripción-del-conjunto-de-datos.html#cb10-26" tabindex="-1"></a>  <span class="fu">column_spec</span>(<span class="dv">5</span>, <span class="at">width =</span> <span class="st">&quot;190px&quot;</span>)</span></code></pre></div>
+<table class="table table-striped table-hover table-condensed" style="color: black; width: auto !important; margin-left: auto; margin-right: auto;">
+<caption>
+<span id="tab:unnamed-chunk-27">Table 3.3: </span><span id="tab:unnamed-chunk-27">Table 3.4: </span>Tabla de Operacionalización de Variables - Fraude con tarjeta de crédito
+</caption>
+<thead>
+<tr>
+<th style="text-align:center;font-weight: bold;color: white !important;background-color: steelblue !important;">
+Variable
+</th>
+<th style="text-align:center;font-weight: bold;color: white !important;background-color: steelblue !important;">
+Definición
+</th>
+<th style="text-align:center;font-weight: bold;color: white !important;background-color: steelblue !important;">
+Naturaleza
+</th>
+<th style="text-align:center;font-weight: bold;color: white !important;background-color: steelblue !important;">
+Nivel de medición
+</th>
+<th style="text-align:center;font-weight: bold;color: white !important;background-color: steelblue !important;">
+Criterio de clasificación
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center;">
+Time
+</td>
+<td style="text-align:center;">
+Tiempo en segundos transcurridos desde la primera transacción del dataset.
+</td>
+<td style="text-align:center;">
+Cuantitativa continua
+</td>
+<td style="text-align:center;width: 180px; ">
+De razón
+</td>
+<td style="text-align:center;width: 190px; ">
+Valor numérico ≥ 0 medido en segundos.
+</td>
+</tr>
+<tr>
+<td style="text-align:center;">
+V1 – V28
+</td>
+<td style="text-align:center;">
+Componentes principales obtenidas mediante PCA para anonimizar las variables originales.
+</td>
+<td style="text-align:center;">
+Cuantitativa continua
+</td>
+<td style="text-align:center;width: 180px; ">
+De intervalo
+</td>
+<td style="text-align:center;width: 190px; ">
+Valores reales centrados obtenidos por combinación lineal.
+</td>
+</tr>
+<tr>
+<td style="text-align:center;">
+Amount
+</td>
+<td style="text-align:center;">
+Monto de la transacción.
+</td>
+<td style="text-align:center;">
+Cuantitativa continua
+</td>
+<td style="text-align:center;width: 180px; ">
+De razón
+</td>
+<td style="text-align:center;width: 190px; ">
+Valor numérico ≥ 0 expresado en unidades monetarias.
+</td>
+</tr>
+<tr>
+<td style="text-align:center;">
+Class
+</td>
+<td style="text-align:center;">
+Indicador de fraude (1 = fraude, 0 = no fraude).
+</td>
+<td style="text-align:center;">
+Cualitativa
+</td>
+<td style="text-align:center;width: 180px; ">
+Nominal dicotómica
+</td>
+<td style="text-align:center;width: 190px; ">
+Variable binaria (0 = no fraude, 1 = fraude).
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="objetivos.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="limpieza-y-preparación-de-datos.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": "https://github.com/USERNAME/REPO/edit/BRANCH/index.Rmd",
+    "text": "Edit"
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": ["eda_bookdown.pdf", "eda_bookdown.epub"],
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection"
+  }
+});
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+</body>
+
+</html>
